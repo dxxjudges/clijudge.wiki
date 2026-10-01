@@ -43,5 +43,5 @@ clijudge ide run main.cpp in.txt               # 即写即跑
 
 ## 相关链接
 
-- [仓库](https://github.com/dxx114514-stack/clijudge) · [Releases](https://github.com/dxx114514-stack/clijudge/releases) · [Issues](https://github.com/dxx114514-stack/clijudge/issues)
+- [仓库](https://github.com/dxxjudges/clijudge) · [Releases](https://github.com/dxxjudges/clijudge/releases) · [Issues](https://github.com/dxxjudges/clijudge/issues)
 - 仓库内文档：`README.md`、`docs/cmdline.md`（完整命令参考）、`docs/`（网页版文档）
