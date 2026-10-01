@@ -9,7 +9,7 @@ clijudge help                    # 总帮助
 clijudge <命令> help             # 分模块帮助（article/contest/ide/problem/submit/displaylang）
 ```
 
-`help` 与 `displaylang` 是仅有的两个不要求已配置显示语言的命令。
+语言检查按**顶层命令**判定：仅顶层 `help` 与 `displaylang` 不要求已配置显示语言，`problem help` 等子命令帮助同样受此限制。
 
 ### 退出码
 
@@ -33,6 +33,8 @@ clijudge <命令> help             # 分模块帮助（article/contest/ide/probl
 | `CE` | Compilation Error | `SR` | Special Judge Runtime Error |
 | `SE` | System Error | `IE` | Interactor Error |
 | `SK` | Skipped | `??` | Unknown |
+
+以上 16 个为**评测状态**；另有受理/校验阶段状态 `pending`（已受理待评测）与 `error`（题目或提交文件不存在），只会出现在提交记录中。
 
 ---
 
@@ -70,7 +72,7 @@ Judge times: 2
 
 ### clijudge article create [标题] [md文件路径] — 创建文章
 
-md 文件可省略（之后可另行编辑）。输出 `Article created, ID: 1`
+md 文件可省略（正文为空）。**`article` 没有 edit 子命令**——事后只能直接手改 `data/articles/article_N.json`，或删除重建。输出 `Article created, ID: 1`
 
 ### clijudge article delete [编号] — 删除文章
 
@@ -78,7 +80,7 @@ md 文件可省略（之后可另行编辑）。输出 `Article created, ID: 1`
 
 ### clijudge article list [L=1] [R=50] — 列出文章
 
-文章摘要 JSON 数组。
+文章对象 JSON 数组，**含完整 `content` 正文**（并非精简摘要）。
 
 ### clijudge article view [编号] — 查看文章
 
@@ -92,7 +94,7 @@ md 文件可省略（之后可另行编辑）。输出 `Article created, ID: 1`
 
 - **编译**复用评测链路（可信沙箱、`compile_time_limit_ms` 编译时限、错误输出捕获后打印）
 - **运行**以**单进程**在受限沙箱中进行（超时 10s、内存 256MB、进程上限 1，不经 shell，结构化 argv 直接执行），程序输出直接打印到终端
-- 提供输入文件时将其内容重定向到 stdin；临时工作目录运行后自动清理
+- 提供输入文件时将其内容重定向到 stdin；**未提供输入文件时继承终端 stdin**（可交互）；临时工作目录运行后自动清理
 
 支持语言：C/C++（`.cpp` `.cc` `.cxx` `.c`）、Python（`.py`）、Java（`.java`）、JavaScript（`.js`）；其它扩展名尝试直接执行（含已注册的 [自定义语言](Custom-Languages)）。
 
@@ -127,7 +129,7 @@ Local languages:
 
 ### clijudge displaylang switch [语言名]
 
-本地没有该语言包时自动下载（`en` 为内置包，离线可用）。输出 `Switched to language: zh`
+本地没有该语言包时自动下载（`en` 为内置包，离线可用）。本地缺失时先输出 `Language 'zh' not found locally. Downloading...`，随后输出 `Using built-in language pack.`（内置包）或 `Downloaded successfully.`；最终输出 `Switched to language: zh`——该行经语言包 `success.switched` 键**本地化**，当前语言非英文时会显示为对应语言的译文。
 
 ### clijudge displaylang delete [语言名]
 

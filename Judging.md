@@ -13,6 +13,7 @@
 | `.js` | `node` | 免编译 |
 | 其它 | 自定义语言（见 [自定义评测语言](Custom-Languages)） | 未注册的扩展名评测为 `CE`（Unsupported language） |
 
+- 编译命令中的 `[-static]` **仅 Windows 附加**（`platform::staticLinkFlag()`），Linux 评测编译不加静态链接参数
 - 仅 `answers_only` 题型接受**目录**或 **`.zip`** 提交（逐文件比对同名答案）
 - 编译器本身在**可信模式**下运行，超时上限 `judge.compile_time_limit_ms`（默认 10000ms）；选手代码在沙箱中执行（见 [沙箱与安全](Sandbox-Security)）
 
@@ -33,8 +34,8 @@
 | `text_strict` | 逐字节严格比较（CRLF/LF 归一化），**默认** |
 | `text_line` | 逐行比较（忽略行末空白）；答案还有内容而选手先结束 → WA，反之 → OLE |
 | `text_no_space` | 忽略空白按 token 比较；token 全等但行结构不同 → PE，多余内容 → OLE |
-| `float_abs` | 实数绝对误差（超出 `-float-abs` 判错） |
-| `float_rel` | 实数相对误差（相对标准答案） |
+| `float_abs` | 实数绝对误差（超出 `-float-abs` 判错；未设容差默认 **1e-6**） |
+| `float_rel` | 实数相对误差（相对标准答案；未设容差默认 **1e-6**） |
 | `float_all` | 综合误差：`|Δ|>absTol` 且 `|Δ|>relTol*|标准|` 才判错；未设容差默认 1e-6 |
 | `spj` | 自定义 SPJ：argv = (输入, 选手输出, 标准输出)，exit 0 → AC 否则 WA，超时 → ST |
 | `spj_lemon` | LemonLime 6 参数 SPJ（额外 fullScore/scoreFile/msgFile），按分值判 AC/PC/WA |
@@ -67,6 +68,10 @@
 ## 测试点生成器
 
 题目可附带生成器（`-generator` 源码内嵌或 `-generator-exe` 外部可执行文件）：每次评测前按**测试点编号**运行，把结果写入该测试点的 `data.in` / `data.out`。占位测试点（`create - -`）即由生成器产出数据。
+
+- 生成器固定限制 **10s 墙钟 / 1024MB 内存**（可信模式、可写工作目录）；生成失败或未写出 `data.in` / `data.out` → 该测试点判 **SE**（`System Error: generator failed on test point N: …`）
+- `answers_only` 题型与交互题（交互器就绪）**不运行生成器**（`communication_exec` 照常运行）
+- 选手源码超过 `judge.source_size_limit_kb`（默认 50 KB）→ 判 **CE**（`Source file too large (limit 50 KB)`）；可执行文件提交与 `answers_only` 目录提交**跳过该检查**
 
 ## 重新评测
 

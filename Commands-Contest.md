@@ -19,7 +19,7 @@ clijudge contest create "寒假集训" "2026-01-01 10:00:00" "2026-01-01 12:00:0
 
 ## clijudge contest list — 列出比赛
 
-比赛摘要 JSON 数组。
+比赛对象 JSON 数组（`id` / `title` / `start_time` / `end_time` / `problem_ids` / `created_at`），与 `contest view` 同构，并非精简摘要。
 
 ## clijudge contest problem [比赛编号] [题号] submit [文件] [--as 用户名] — 比赛内提交
 

@@ -31,7 +31,7 @@ g++ -std=c++17 -O2 -Wall -static -I include -o clijudge.exe src/main.cpp -lpsapi
 g++ -std=c++17 -O2 -Wall -I include -o clijudge src/main.cpp
 ```
 
-源码为单翻译单元（`src/main.cpp` + `include/` 头文件），仓库内**无外部依赖**（nlohmann/json 已合入 `include/json.hpp`）。
+构建按**单翻译单元**编译 `src/main.cpp`（`include/` 头文件均已加 `inline`，源码本身支持多翻译单元，曾以双 TU 链接探针验证）；仓库内**无外部依赖**（nlohmann/json 已合入 `include/json.hpp`）。
 
 ## 测试
 

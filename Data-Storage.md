@@ -14,9 +14,9 @@ data/
 ├── config.json          # current_lang + "judge" 评测设置
 ├── .clijudge.lock       # 跨进程修改锁（运行期自动创建）
 ├── langs/*.cjl          # 本地显示语言包（JSON）
-├── problems/problem_N.json
-├── articles/article_N.json
-├── contests/contest_N.json + contest_N_problem_M_submissions.json
+├── problems/problem_N.json + problems.json   # 题目文件 + 题目索引
+├── articles/article_N.json + articles.json   # 文章文件 + 文章索引
+├── contests/contest_N.json + contests.json + contest_N_problem_M_submissions.json
 └── submissions/submissions.json
 ```
 
@@ -42,8 +42,8 @@ data/
 
 ## 并发安全
 
-- **原子写**：所有索引与配置写入 = 临时文件（`*.tmp.<pid>`）+ `rename` 原子替换，进程崩溃不会损坏已有数据
-- **跨进程锁**：`data/.clijudge.lock` — 修改类命令（建题/编辑/删除/导入/提交/rejudge/比赛操作/语言切换等）启动时排他持锁，读命令不加锁（读到的永远是完整快照）；Windows 用 `LockFileEx`，Linux 用 `flock`，**进程崩溃后锁自动释放**，无需手工清理
+- **原子写**：题目/比赛/文章/提交索引与 `config.json` 写入 = 临时文件（`*.tmp.<pid>`）+ `rename` 原子替换，进程崩溃不会损坏已有数据；例外：`.cjl` 语言包与首装内置包用普通 `writeFile`（非原子）
+- **跨进程锁**：`data/.clijudge.lock` — 修改类命令（建题/编辑/删除/导入/提交/rejudge/比赛操作/语言切换等）启动时排他持锁，读命令不加锁（读到的永远是完整快照）；**例外**：`problem testdata` 子命令（含 `list`）按粗粒度归为修改类、实际会加锁；Windows 用 `LockFileEx`，Linux 用 `flock`，**进程崩溃后锁自动释放**，无需手工清理
 - 并发修改同一数据目录时，后到的修改命令会**阻塞等待**前一个完成
 
 ## 导入导出
@@ -56,7 +56,7 @@ data/
 
 - 题目 zip/json 与 NoldOJ `version` 格式互通；CDF 为 LemonLime 兼容格式
 - 携带 SPJ/交互器/生成器/grader 的包导入时会输出信任告警（见 [沙箱与安全](Sandbox-Security)）
-- 导入时重新分配编号（删除后重新导入会复用最小空闲编号）
+- 导入时重新分配编号，规则为 **`max(现有编号) + 1`**——**不复用**删除留下的空闲编号（删除 2 号后再导入得到 4 号）
 
 ---
 

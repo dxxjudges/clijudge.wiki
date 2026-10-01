@@ -5,7 +5,7 @@ CliJudge 的界面文案由 `data/langs/<名称>.cjl` 语言包（JSON）驱动�
 ## 首次运行
 
 - 首次运行自动配置**内置英文包**（离线可用）
-- 若当前语言文件缺失：除 `help` / `displaylang` 外所有命令报错并提示 `clijudge displaylang switch [langname]`（退出码 1）
+- 若当前语言文件缺失：除**顶层** `help` / `displaylang` 外所有命令报错并提示 `clijudge displaylang switch [langname]`（退出码 1）；`problem help` 等子命令帮助也在受限之列
 
 ## 命令
 
@@ -25,13 +25,13 @@ Local languages:
 * = currently active
 ```
 
-- `switch` 输出 `Switched to language: zh`
+- `switch`：本地缺失时先输出 `Language 'zh' not found locally. Downloading...`，再输出 `Using built-in language pack.`（`en` 内置包）或 `Downloaded successfully.`；最终输出 `Switched to language: zh`——末行经 `success.switched` 键**随当前语言本地化**，中文界面下显示为译文
 - 删除当前语言会先停用（`Deactivated current language.`）再删除
 - `pull` 输出 `Downloading language: zh...` / `Updated language: zh`
 
 ## 语言包来源
 
-- 远端语言包：GitHub `languages` 分支的 `langs/*.cjl`
+- 远端语言包：GitHub 仓库 `dxxjudges/clijudge` 的 `languages` 分支下的 `langs/*.cjl`（`include/lang.h` 的 `REPO_OWNER` / `REPO_NAME` / `LANGS_BRANCH` 常量）
 - **离线回退**：远端不可达且本地无该包时，`en` 仍可用（内置）
 - **Linux 联网下载依赖 `curl`**（未安装会下载失败，可先 `displaylang switch en` 或手动放置 `.cjl` 到 `data/langs/`）
 

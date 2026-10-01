@@ -33,7 +33,11 @@ clijudge problem create "浮点求和" -compare float_all -float-abs 1e-6 -type 
 # → Problem created with ID: 1
 ```
 
-选项解析失败（JSON 非法 / 文件不存在等）时打印错误并返回 `1`，**已创建的题目会被回滚删除**。
+失败语义按选项分三类，**并非所有失败都报错回滚**：
+
+- **文件类选项**（`-describe` `-background` `-exampleio` `-instyle` `-outstyle` `-spj-code`）指向的文件不存在时**不报错**：按空内容写入，题目仍创建成功并输出 `Problem created with ID: N`（退出码 0）；
+- **校验类选项**（`-type`、`-dependence` JSON 非法、`-interactor`、`-grader`、`-generator` 等）失败时打印错误、返回 `1`，**已创建的题目会回滚删除**；
+- `-float-abs` / `-float-rel` 传非数字时 `std::stod` 抛异常，进程异常终止（crash，非正常退出码）。
 
 ## clijudge problem edit [编号] [选项...] — 编辑题目
 
@@ -47,7 +51,7 @@ clijudge problem create "浮点求和" -compare float_all -float-abs 1e-6 -type 
 
 ## clijudge problem view [编号] — 查看题目
 
-格式化输出题面：`=== Problem N ===`、Title、Description / Input / Output、样例（`## Sample Input/Output`）、Hint、`## Limits`（时间 / 内存 / 公开 / 隐藏）、非默认题型或比较模式时的 `## Special Judge` 段、以及 `## Generator` 段（内嵌字节数或可执行路径）。
+格式化输出题面：`=== Problem N ===`、Title、Description / Input / Output、样例（`## Sample Input/Output`）、Hint、`## Limits`（时间 / 内存 / 公开 / 隐藏）、非默认题型或比较模式时的 `## Special Judge` 段（含 SPJ 源码 / 可执行文件、`Float Abs/Rel Tolerance`、`Allowed Languages` 行）、以及 `## Generator` 段（内嵌字节数或可执行路径）。
 
 ## clijudge problem list [L=1] [R=50] — 列出题目
 
@@ -55,7 +59,11 @@ clijudge problem create "浮点求和" -compare float_all -float-abs 1e-6 -type 
 
 ## clijudge problem submit [编号] [程序文件] [--as 用户名] — 提交评测
 
-按扩展名选语言编译运行，结果写入提交记录。
+按扩展名选语言编译运行，结果写入提交记录。`--as` 省略时用户名记为 **`unknown`**。
+
+- **可执行文件直接评测**：Windows 下 `.exe` `.com` `.bat` `.cmd`、Linux 下 ELF（`\x7fELF` 魔数）判定为可执行文件时**跳过编译**，同时**跳过源码大小检查**
+- 源码超过 `judge.source_size_limit_kb`（默认 50 KB）→ `CE`（`Source file too large (limit 50 KB)`）
+- 题目不存在或提交文件不存在 → 记录状态为 `pending` / `error`（受理与校验阶段的状态，非 16 个评测状态之一）
 
 ```
 === Submission Result ===

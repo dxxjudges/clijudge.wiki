@@ -44,7 +44,7 @@ clijudge problem import problem_1.json
 clijudge displaylang switch en    # 内置英文包，离线可用
 ```
 
-（`help` 与 `displaylang` 两个命令不受此限制。）详见 [显示语言](Display-Language)。
+（仅**顶层** `help` 与 `displaylang` 不受此限制；`problem help` 等子命令帮助同样需要已配置的语言包。）详见 [显示语言](Display-Language)。
 
 ### config.json 损坏了怎么办？
 

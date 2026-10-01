@@ -14,7 +14,7 @@ clijudge help              # 总帮助
 clijudge problem help      # 分模块帮助（article/contest/ide/problem/submit/displaylang）
 ```
 
-`help` 与 `displaylang` 是仅有的两个**不要求已配置显示语言**的命令（见 [显示语言](Display-Language)）。
+语言检查按**顶层命令**判定：仅顶层 `help` 与 `displaylang` **不要求已配置显示语言**；`problem help` 等子命令帮助同样受此限制，语言包缺失时会报错退出（见 [显示语言](Display-Language)）。
 
 ## 3. 创建第一道题
 
