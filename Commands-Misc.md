@@ -133,7 +133,7 @@ Local languages:
 
 ### clijudge displaylang delete [语言名]
 
-若删除的是当前语言，先停用（`Deactivated current language.`）再删除。输出 `Deleted language: zh`
+若删除的是当前语言，先停用（`Deactivated current language.`）再删除。输出 `Deleted language: zh`。内置语言 `en` 拒绝删除（exit 1，`Built-in language 'en' cannot be deleted.`；本地副本可改用 `displaylang pull en` 刷新）。
 
 ### clijudge displaylang pull [语言名]
 

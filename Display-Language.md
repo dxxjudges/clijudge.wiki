@@ -26,7 +26,7 @@ Local languages:
 ```
 
 - `switch`：本地缺失时先输出 `Language 'zh' not found locally. Downloading...`，再输出 `Using built-in language pack.`（`en` 内置包）或 `Downloaded successfully.`；最终输出 `Switched to language: zh`——末行经 `success.switched` 键**随当前语言本地化**，中文界面下显示为译文
-- 删除当前语言会先停用（`Deactivated current language.`）再删除
+- 删除当前语言会先停用（`Deactivated current language.`）再删除；**内置 `en` 不可删除**（exit 1，`Built-in language 'en' cannot be deleted.`，需换语言用 `switch`、刷新本地副本用 `pull en`）
 - `pull` 输出 `Downloading language: zh...` / `Updated language: zh`
 
 ## 语言包来源
