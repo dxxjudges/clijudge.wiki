@@ -68,7 +68,7 @@ clijudge displaylang switch en    # 内置英文包，离线可用
 | 沙箱执行失败（Windows） | 尝试以管理员身份运行，或检查 Windows 安全设置 |
 | 找不到编译器 | C/C++ 确保 `g++` 在 PATH；Python 确保 `python3`（Windows 为 `python`） |
 | 提交全部 `SE` / `SYSTEM_ERROR` | Linux 检查内核限制：可设 `CLIJUDGE_SANDBOX_DEBUG=/tmp/sbx.log` 查看沙箱降级与失败点（见 [沙箱与安全](Sandbox-Security)） |
-| `displaylang` 联网下载失败 | Linux 需安装 `curl`；或手动下载 `.cjl` 放入 `data/langs/` |
+| `displaylang` 联网下载失败 | 检查网络 / 代理设置；或手动下载 `.cjl` 放入 `data/langs/`（无需 `curl`） |
 | 评测 `WA` 但肉眼一致 | `text_strict` 为逐字节比较，注意行尾空白与**末尾换行**（见 [评测机制](Judging)） |
 | Java 提交 `MLE` | JVM 占用大，题目内存限力建议 ≥ 2048MB |
 

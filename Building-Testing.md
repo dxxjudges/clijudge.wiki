@@ -4,7 +4,7 @@
 
 - 支持 C++17 的编译器（CI 使用 g++）
 - Windows：需链接 `-lpsapi -luserenv -lole32 -lwinhttp`
-- Linux：语言包联网下载（`displaylang`）依赖 `curl`；评测 C/C++ 需要 `g++`/`gcc`
+- Linux：语言包联网下载（`displaylang`）已内置 HTTP(S) 客户端，无需 `curl`；评测 C/C++ 需要 `g++`/`gcc`
 
 ## CMake
 

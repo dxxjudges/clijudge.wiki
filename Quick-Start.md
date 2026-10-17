@@ -5,7 +5,7 @@
 - **下载 Release**：[Releases](https://github.com/dxxjudges/clijudge/releases) 提供 `clijudge.exe`（Windows）与 `clijudge-linux.bin`（Linux，重命名并加执行位：`mv clijudge-linux.bin clijudge && chmod +x clijudge`）
 - **或从源码编译**：见 [构建与测试](Building-Testing)
 
-系统要求：Windows Vista+ / Linux（glibc）；评测 C/C++ 需要 PATH 上有 `g++` / `gcc`；Linux 下语言包联网下载依赖 `curl`。
+系统要求：Windows Vista+ / Linux（glibc）；评测 C/C++ 需要 PATH 上有 `g++` / `gcc`；Linux / Android 下语言包联网下载已内置，无需 `curl`。
 
 ## 2. 熟悉帮助
 

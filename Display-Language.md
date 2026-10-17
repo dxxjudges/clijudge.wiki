@@ -33,7 +33,7 @@ Local languages:
 
 - 远端语言包：GitHub 仓库 `dxxjudges/clijudge` 的 `languages` 分支下的 `langs/*.cjl`（`include/lang.h` 的 `REPO_OWNER` / `REPO_NAME` / `LANGS_BRANCH` 常量）
 - **离线回退**：远端不可达且本地无该包时，`en` 仍可用（内置）
-- **Linux 联网下载依赖 `curl`**（未安装会下载失败，可先 `displaylang switch en` 或手动放置 `.cjl` 到 `data/langs/`）
+- **Linux / Android 联网下载为内置 HTTP(S) 客户端**，无需 `curl`（若下载失败可先 `displaylang switch en` 或手动放置 `.cjl` 到 `data/langs/`）
 
 ---
 
