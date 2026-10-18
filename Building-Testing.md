@@ -3,7 +3,8 @@
 ## 环境要求
 
 - 支持 C++17 的编译器（CI 使用 g++）
-- Windows：需链接 `-lpsapi -luserenv -lole32 -lwinhttp`
+- Windows：需链接 `-lpsapi -luserenv -lole32 -lwinhttp`；必须保留 `-static`，否则依赖 `libgcc_s_seh-1.dll` / `libstdc++-6.dll` / `libwinpthread-1.dll`
+- Windows Vista 目标：需 **MSVCRT** 版 MinGW（winlibs `*-msvcrt` 或 MSYS2 的 MINGW64）；UCRT 版工具链（winlibs UCRT64 / MSYS2 UCRT64）产出的 exe 仅支持 Windows 10+
 - Linux：语言包联网下载（`displaylang`）已内置 HTTP(S) 客户端，无需 `curl`；评测 C/C++ 需要 `g++`/`gcc`
 
 ## CMake
